@@ -1,0 +1,25 @@
+[project]
+name = "llm-twin"
+version = "0.1.0"
+description = "A local multi-user RAG service with asynchronous ingestion and cited answers."
+authors = [
+    { name = "Awantika Chauhan" }
+]
+requires-python = ">=3.11,<3.12"
+dependencies = ["fastapi (>=0.141.1,<0.142.0)", "uvicorn[standard] (>=0.52.4,<0.53.0)", "pydantic-settings (>=2.15.0,<3.0.0)"]
+
+
+[tool.poetry]
+package-mode = false
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.1.1,<10.0.0)",
+    "httpx2 (>=2.12.0,<3.0.0)",
+]
+
