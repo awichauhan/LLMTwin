@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     postgres_port: int = 5432
 
     redis_port: int = 6379
+    redis_host: str = "localhost"
+    redis_port: int = 6379
 
     qdrant_http_port: int = 6333
     qdrant_grpc_port: int = 6334
