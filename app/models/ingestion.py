@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 
 
-class IngestionJob(Base):
+class Ingestion(Base):
     __tablename__ = "ingestion_jobs"
 
     id: Mapped[int] = mapped_column(primary_key=True)

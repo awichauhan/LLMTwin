@@ -24,10 +24,10 @@ class Settings(BaseSettings):
     qdrant_http_port: int = 6333
     qdrant_grpc_port: int = 6334
 
-    database_url: str
+
 
 
 @lru_cache   # need to study
-def get_settings() -> Settings:
+def get_settings() -> Settings:   # exposing cached function
     return Settings()
 
