@@ -9,7 +9,9 @@ from app.db.base import Base
 class User(Base):
     __tablename__ = "users"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+    )
 
     email: Mapped[str] = mapped_column(
         String(320),
@@ -41,7 +43,7 @@ class User(Base):
         cascade="all, delete-orphan",
     )
 
-    ingestion_jobs: Mapped[list["IngestionJob"]] = relationship(
+    ingestions: Mapped[list["Ingestion"]] = relationship(
         back_populates="user",
         cascade="all, delete-orphan",
     )

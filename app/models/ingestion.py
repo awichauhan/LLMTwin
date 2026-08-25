@@ -1,6 +1,13 @@
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, Text, func
+from sqlalchemy import (
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -9,16 +16,24 @@ from app.db.base import Base
 class Ingestion(Base):
     __tablename__ = "ingestion_jobs"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+    )
 
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"),
+        ForeignKey(
+            "users.id",
+            ondelete="CASCADE",
+        ),
         nullable=False,
         index=True,
     )
 
     source_id: Mapped[int] = mapped_column(
-        ForeignKey("sources.id", ondelete="CASCADE"),
+        ForeignKey(
+            "sources.id",
+            ondelete="CASCADE",
+        ),
         nullable=False,
         index=True,
     )
@@ -57,9 +72,9 @@ class Ingestion(Base):
     )
 
     user: Mapped["User"] = relationship(
-        back_populates="ingestion_jobs",
+        back_populates="ingestions",
     )
 
     source: Mapped["Source"] = relationship(
-        back_populates="ingestion_jobs",
+        back_populates="ingestions",
     )

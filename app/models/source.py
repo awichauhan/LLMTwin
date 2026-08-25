@@ -9,10 +9,15 @@ from app.db.base import Base
 class Source(Base):
     __tablename__ = "sources"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
+    id: Mapped[int] = mapped_column(
+        primary_key=True,
+    )
 
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"),
+        ForeignKey(
+            "users.id",
+            ondelete="CASCADE",
+        ),
         nullable=False,
         index=True,
     )
@@ -53,7 +58,7 @@ class Source(Base):
         back_populates="sources",
     )
 
-    ingestion_jobs: Mapped[list["IngestionJob"]] = relationship(
+    ingestions: Mapped[list["Ingestion"]] = relationship(
         back_populates="source",
         cascade="all, delete-orphan",
     )
