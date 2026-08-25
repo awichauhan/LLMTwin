@@ -1,4 +1,43 @@
 services:
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: llm-twin-api
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+      QDRANT_HOST: qdrant
+
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   postgres:
     image: postgres:17-alpine
     container_name: llm-twin-postgres
@@ -49,3 +88,4 @@ services:
 volumes:
   postgres_data:
   qdrant_data:
+

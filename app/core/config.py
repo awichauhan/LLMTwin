@@ -11,7 +11,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    postgres_db: str = "llm_twin"
+    postgres_db: str = "llm_twin"  #these are defaults values if .env (above code), doesnt contain that variable
     postgres_user: str = "llm_twin"
     postgres_password: SecretStr
     postgres_port: int = 5432
@@ -19,17 +19,15 @@ class Settings(BaseSettings):
 
     redis_port: int = 6379
     redis_host: str = "localhost"
-    redis_port: int = 6379
-
 
     qdrant_host: str = "localhost"
     qdrant_http_port: int = 6333
     qdrant_grpc_port: int = 6334
 
+    database_url: str
 
 
-
-@lru_cache
+@lru_cache   # need to study
 def get_settings() -> Settings:
     return Settings()
 
