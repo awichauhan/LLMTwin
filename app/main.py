@@ -5,6 +5,10 @@ from app.core.config import get_settings
 from app.infrastructure.database import check_postgres_connection
 from app.infrastructure.qdrant_client import check_qdrant_connection
 from app.infrastructure.redis_client import check_redis_connection
+from app.api.routes.jobs import router as jobs_router
+from app.api.routes.sources import router as sources_router
+from app.api.routes.users import router as users_router
+
 
 
 app = FastAPI(
@@ -14,7 +18,9 @@ app = FastAPI(
 
 
 app.include_router(users_router)
-
+app.include_router(users_router)
+app.include_router(sources_router)
+app.include_router(jobs_router)
 
 @app.get("/health")
 def health_check() -> dict[str, str]:
