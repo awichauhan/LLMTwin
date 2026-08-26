@@ -6,7 +6,7 @@ from app.repositories.ingestion import IngestionRepository
 from app.repositories.source import SourceRepository
 from app.repositories.user import UserRepository
 from app.schemas.source import SourceCreate
-
+from app.tasks.ingestion import process_ingestion
 
 class SourceService:
 
@@ -43,12 +43,15 @@ class SourceService:
             source_id=source.id,
         )
 
-        await IngestionRepository.create(
+        ingestion = await IngestionRepository.create(
             session=session,
             ingestion=ingestion,
         )
-
         await session.commit()
+
+        process_ingestion.delay(
+            ingestion.id
+        )
 
         return source
 

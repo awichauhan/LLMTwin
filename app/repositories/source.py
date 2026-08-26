@@ -50,3 +50,16 @@ class SourceRepository:
         result = await session.execute(statement)
 
         return list(result.scalars().all())
+
+    @staticmethod
+    async def get_by_id(
+            session: AsyncSession,
+            source_id: int,
+    ) -> Source | None:
+        statement = select(Source).where(
+            Source.id == source_id,
+        )
+
+        result = await session.execute(statement)
+
+        return result.scalar_one_or_none()

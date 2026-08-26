@@ -1,5 +1,36 @@
 services:
 
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: llm-twin-worker
+
+    command:
+      [
+        "celery",
+        "-A",
+        "app.worker.celery_app:celery_app",
+        "worker",
+        "--loglevel=INFO",
+        "--concurrency=1"
+      ]
+
+    env_file:
+      - .env
+
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+      QDRANT_HOST: qdrant
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   api:
     build:
       context: .

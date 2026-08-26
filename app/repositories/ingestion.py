@@ -50,3 +50,16 @@ class IngestionRepository:
         result = await session.execute(statement)
 
         return list(result.scalars().all())
+
+    @staticmethod
+    async def get_by_id(
+            session: AsyncSession,
+            job_id: int,
+    ) -> Ingestion | None:
+        statement = select(Ingestion).where(
+            Ingestion.id == job_id,
+        )
+
+        result = await session.execute(statement)
+
+        return result.scalar_one_or_none()
